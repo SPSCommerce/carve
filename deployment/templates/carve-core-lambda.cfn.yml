@@ -97,6 +97,7 @@ Resources:
       Action: lambda:InvokeFunction
       FunctionName: !GetAtt CarveFunction.Arn  
       Principal: s3.amazonaws.com
+      SourceAccount: !Ref "AWS::AccountId"
       SourceArn: !Sub "arn:aws:s3:::${CarveS3Bucket}"
 
   # OrgSNSSubscription:

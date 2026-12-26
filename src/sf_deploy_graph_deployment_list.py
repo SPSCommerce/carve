@@ -18,11 +18,16 @@ def deployment_list(G, upload_template=True):
     external = [node for node in G.nodes() if G.nodes().data()[node]['Type'] == 'external']
     G.remove_nodes_from(external)
 
+    # Reject graph-supplied accounts outside the active organization before uploading templates.
+    org_accounts = aws_discover_org_accounts()
+
     # determine all VPCs in the graph and their account and region
     vpcs = {}
     regions = set()
     for subnet in list(G.nodes):
         a = G.nodes().data()[subnet]['Account']
+        if a not in org_accounts:
+            raise ValueError(f'Account {a} is not an active organization account')
         r = G.nodes().data()[subnet]['Region']
         vpcs[G.nodes().data()[subnet]['VpcId']] = (a, r)
         regions.add(r)

@@ -32,6 +32,9 @@ Resources:
             - sts:AssumeRole
           Principal:
             AWS: !Sub "arn:aws:iam::${CarveCoreAccount}:root"
+          Condition:
+            ArnEquals:
+              aws:PrincipalArn: !Sub "arn:aws:iam::${CarveCoreAccount}:role/${Prefix}carve-core"
       Policies:
         - PolicyName: CarvePolicy
           PolicyDocument:
