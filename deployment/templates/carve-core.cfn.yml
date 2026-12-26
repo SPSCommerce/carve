@@ -525,7 +525,10 @@ Resources:
                 Action:
                   - sts:AssumeRole
                 Resource:
-                  - !Sub "arn:aws:iam::*:role/*carve-org-role"
+                  - !Sub "arn:aws:iam::*:role/${Prefix}carve-org-role"
+                Condition:
+                  StringEquals:
+                    aws:ResourceOrgID: !Ref OrgId
               - Effect: Allow
                 Action:
                   - states:StartExecution
